@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breast Cancer Detection, by Satish Varma</title>
+<meta name="description" content="A deep learning project that looks for breast cancer in images and shows where it looked. I co-wrote the paper with four others. Springer published it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FF4F1F'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23121219'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;900&family=Shantell+Sans:wght@600&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="inner">
+<a class="skip" href="#story">Skip to the story</a>
+
+<header class="poster orange">
+  <div class="bar">
+    <a class="name" href="../index.html">Satish Varma</a>
+    <nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></nav>
+  </div>
+  <div class="txt">
+    <h1>Breast cancer detection</h1>
+    <p>A deep learning project that looks for breast cancer in images and shows where it looked. I co-wrote the paper with four others. Springer published it.</p>
+    
+  </div>
+  <div class="scene" data-scene="scan"><canvas aria-hidden="true"></canvas></div>
+</header>
+
+<main id="story">
+  <section class="wide white">
+    <h2>The problem</h2>
+    <p class="loud">A model that only says yes or no is not enough for a doctor. They need to see why it said so.</p>
+  </section>
+
+  <section class="wide white flush">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><h3>Start with a trained network</h3><p>VGGNet-19 has already learned shapes and textures from many everyday images.</p></li>
+      <li><h3>Teach it this task</h3><p>It then learns from medical images to tell the two classes apart.</p></li>
+      <li><h3>Ask where it looked</h3><p>Grad-CAM draws a heat map over the parts of the image that mattered.</p></li>
+      <li><h3>Let a person judge</h3><p>If the model looked at the wrong place, the heat map shows it.</p></li>
+    </ol>
+  </section>
+
+  <section class="wide yellow">
+    <h2>The answer alone can fool you</h2>
+    <p class="loud">A model can give the right answer for the wrong reason. This project taught me to check where a model looks, not only what it says. I presented it at the ICMSLE 2025 conference. It is research, not a medical tool.</p>
+  </section>
+
+  <section class="wide white">
+    <h2>Built with</h2>
+    <p class="loud">Python, TensorFlow, VGGNet-19, Grad-CAM</p>
+    <p class="go"><a class="btn" href="https://doi.org/10.1007/978-981-96-7059-8_40">Read the paper</a></p>
+  </section>
+
+  <a class="next ink" href="leads.html"><span>Next project</span><strong>Lead automation</strong></a>
+</main>
+
+<script src="../main.js"></script>
+</body>
+</html>

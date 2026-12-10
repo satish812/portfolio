@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM gateway, by Satish Varma</title>
+<meta name="description" content="Requests from clients pass through one gate before they reach an AI service, and the answer comes back the same way.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FF4F1F'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23121219'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;900&family=Shantell+Sans:wght@600&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="inner">
+<a class="skip" href="#story">Skip to the story</a>
+
+<header class="poster white">
+  <div class="bar">
+    <a class="name" href="../index.html">Satish Varma</a>
+    <nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></nav>
+  </div>
+  <div class="txt">
+    <h1>One gate, many models</h1>
+    <p>Requests from clients pass through one gate before they reach an AI service, and the answer comes back the same way.</p>
+    
+  </div>
+  <div class="scene" data-scene="gate"><canvas aria-hidden="true"></canvas></div>
+</header>
+
+<main id="story">
+  <section class="wide white">
+    <h2>The problem</h2>
+    <p class="loud">Every AI service needs the same checks. Who is asking? Are they allowed? Are they asking too much? Writing that again in each service is slow, and easy to get wrong.</p>
+  </section>
+
+  <section class="wide white flush">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><h3>Who are you?</h3><p>Each client has an API key. No valid key, no entry.</p></li>
+      <li><h3>Are you allowed?</h3><p>The gate checks which services this client can use, and how big the request is.</p></li>
+      <li><h3>Not too fast</h3><p>It limits how many requests a client can send, and how many run at the same time.</p></li>
+      <li><h3>There and back</h3><p>It passes the request on, returns the answer and records the usage.</p></li>
+    </ol>
+  </section>
+
+  <section class="wide yellow">
+    <h2>When a service breaks</h2>
+    <p class="loud">If a service keeps failing, calling it again only makes things worse. So after a few failures the gate stops calling it. After a short wait it lets one single request through as a test. If that works, the gate opens again. This is called a circuit breaker.</p>
+  </section>
+
+  <section class="wide white">
+    <h2>Built with</h2>
+    <p class="loud">Next.js, TypeScript, PostgreSQL, Prisma, Redis, Vitest</p>
+  </section>
+
+  <a class="next orange" href="breast-cancer.html"><span>Next project</span><strong>Breast Cancer Detection</strong></a>
+</main>
+
+<script src="../main.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead automation, by Satish Varma</title>
+<meta name="description" content="One automation that collects leads from four apps and hands them to the sales team. Tap an app to send one.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FF4F1F'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23121219'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;900&family=Shantell+Sans:wght@600&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="inner">
+<a class="skip" href="#story">Skip to the story</a>
+
+<header class="poster ink">
+  <div class="bar">
+    <a class="name" href="../index.html">Satish Varma</a>
+    <nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></nav>
+  </div>
+  <div class="txt">
+    <h1>4 in, 1 out</h1>
+    <p>One automation that collects leads from four apps and hands them to the sales team. Tap an app to send one.</p>
+    
+  </div>
+  <div class="scene" data-scene="leads"><canvas aria-hidden="true"></canvas><button class="ch" type="button">WhatsApp</button><button class="ch" type="button">Instagram</button><button class="ch" type="button">Facebook</button><button class="ch" type="button">Web chat</button></div>
+</header>
+
+<main id="story">
+  <section class="wide white">
+    <h2>The problem</h2>
+    <p class="loud">Customers wrote on WhatsApp, Instagram, Facebook and the website. That is four places to watch, and a missed message is a missed customer.</p>
+  </section>
+
+  <section class="wide white flush">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><h3>One door</h3><p>Messages from all four places arrive at one webhook and are turned into the same format.</p></li>
+      <li><h3>Know the person</h3><p>It checks if this person has written before, and continues from where they stopped.</p></li>
+      <li><h3>Ask one thing at a time</h3><p>On WhatsApp and web chat it asks short questions and saves every answer. Instagram and Facebook get a form link.</p></li>
+      <li><h3>Hand it over</h3><p>When the details are complete, it calls the backend, and the lead is assigned to a salesperson.</p></li>
+    </ol>
+  </section>
+
+  <section class="wide ink">
+    <h2>The numbers</h2>
+    <dl class="facts"><div><dt>apps connected</dt><dd>4</dd></div><div><dt>webhook for all of them</dt><dd>1</dd></div><div><dt>steps in the workflow</dt><dd>39</dd></div></dl>
+  </section>
+
+  <section class="wide yellow">
+    <h2>People stop halfway</h2>
+    <p class="loud">Someone answers two questions, gets busy and comes back later. So the current step is saved in the database after every answer, and the chat picks up from there. It follows fixed rules and uses no AI. For collecting details, rules are cheaper and never go off topic.</p>
+  </section>
+
+  <section class="wide white">
+    <h2>Built with</h2>
+    <p class="loud">n8n, webhooks, Supabase (PostgreSQL), REST APIs</p>
+  </section>
+
+  <a class="next orange" href="tryon2buy.html"><span>Next project</span><strong>TryOn2Buy</strong></a>
+</main>
+
+<script src="../main.js"></script>
+</body>
+</html>

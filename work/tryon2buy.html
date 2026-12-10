@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TryOn2Buy, by Satish Varma</title>
+<meta name="description" content="TryOn2Buy shows shoppers an outfit on their own photo. I build its React front end and Node.js backend at DOMS Global.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FF4F1F'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23121219'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;900&family=Shantell+Sans:wght@600&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="inner">
+<a class="skip" href="#story">Skip to the story</a>
+
+<header class="poster orange">
+  <div class="bar">
+    <a class="name" href="../index.html">Satish Varma</a>
+    <nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></nav>
+  </div>
+  <div class="txt">
+    <h1>Try before you buy</h1>
+    <p>TryOn2Buy shows shoppers an outfit on their own photo. I build its React front end and Node.js backend at DOMS Global.</p>
+    <div class="picks" role="group" aria-label="Outfit"><button type="button" aria-pressed="true">Saree</button><button type="button" aria-pressed="false">Kurta</button><button type="button" aria-pressed="false">Dress</button></div>
+  </div>
+  <div class="scene" data-scene="tryon"><canvas aria-hidden="true"></canvas></div>
+</header>
+
+<main id="story">
+  <section class="wide white">
+    <h2>The problem</h2>
+    <p class="loud">Online, you see an outfit on a model. You don't see it on yourself, so you guess.</p>
+  </section>
+
+  <section class="wide white flush">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><h3>Add a photo</h3><p>The shopper takes or uploads a photo. It is checked first, and iPhone photos work too.</p></li>
+      <li><h3>Pick an outfit</h3><p>From the shop's own catalogue, or by scanning the tag inside the shop.</p></li>
+      <li><h3>AI dresses them</h3><p>An image model puts the outfit on the photo. It is told to keep the real colour of the cloth.</p></li>
+      <li><h3>Try some more</h3><p>Change the background, compare outfits and keep the favourites.</p></li>
+    </ol>
+  </section>
+
+  <section class="wide yellow">
+    <h2>A finished picture must not get lost</h2>
+    <p class="loud">Making a picture takes time, and phones lose signal. So the server keeps the finished result even if the phone stops waiting, and the shopper still gets it. If a picture fails, the credit goes back.</p>
+  </section>
+
+  <section class="wide white">
+    <h2>Built with</h2>
+    <p class="loud">React, Vite, Tailwind CSS, Node.js, Express, Prisma, Supabase, AI image models</p>
+    <p class="go"><a class="btn" href="https://www.tryon2buy.com">Visit TryOn2Buy</a></p>
+  </section>
+
+  <a class="next yellow" href="gst-rag.html"><span>Next project</span><strong>GST RAG</strong></a>
+</main>
+
+<script src="../main.js"></script>
+</body>
+</html>

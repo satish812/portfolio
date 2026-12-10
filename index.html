@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satish Varma, AI full stack developer</title>
+<meta name="description" content="Satish Varma builds AI agents and the backend behind them, in Hyderabad.">
+<meta property="og:title" content="Satish Varma builds AI that does the boring work">
+<meta property="og:description" content="AI agents, LLM gateways, RAG and automation. Watch the little guy work.">
+<meta property="og:image" content="https://satish812.github.io/portfolio/assets/share.jpg">
+<meta name="theme-color" content="#FF4F1F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FF4F1F'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23121219'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;900&family=Shantell+Sans:wght@600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+
+<header class="hero" id="top">
+  <div class="bar">
+    <a class="name" href="#top">Satish Varma</a>
+    <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  </div>
+  <div class="say">
+    <h1>I build AI <br>that does <br>the boring <br><span class="push"><span>work.</span><canvas id="pusher" aria-hidden="true"></canvas></span></h1>
+    <p>Satish Varma, AI full stack developer in Hyderabad. I build the AI and the backend behind it.</p>
+    <a class="btn" href="#work">Watch him work</a>
+  </div>
+  <div class="me">
+    <div class="sun"></div>
+    <img class="still" src="assets/portrait-still.png" alt="Satish Varma smiling while working on a laptop, printed in black dots">
+    <canvas id="portrait" aria-hidden="true"></canvas>
+  </div>
+</header>
+
+<main>
+  <section class="ink full" id="work">
+    <div class="orb"></div>
+    <div class="txt">
+      <h2>4 in, 1 out</h2>
+      <p>Leads came from four apps. Now one automation catches them all and hands them to the sales team. Tap an app to send a lead.</p>
+      <a class="more" href="work/leads.html">How I built it</a>
+    </div>
+    <div class="scene" data-scene="leads">
+      <canvas aria-hidden="true"></canvas>
+      <button class="ch" type="button">WhatsApp</button><button class="ch" type="button">Instagram</button><button class="ch" type="button">Facebook</button><button class="ch" type="button">Web chat</button>
+    </div>
+  </section>
+
+  <section class="orange full">
+    <div class="txt">
+      <h2>Try before you buy</h2>
+      <p>TryOn2Buy is a product I build at DOMS Global. Shoppers see an outfit on their own photo before they buy it. Pick one for him.</p>
+      <div class="picks" role="group" aria-label="Outfit">
+        <button type="button" aria-pressed="true">Saree</button><button type="button" aria-pressed="false">Kurta</button><button type="button" aria-pressed="false">Dress</button>
+      </div>
+      <a class="more" href="work/tryon2buy.html">How I built it</a>
+    </div>
+    <div class="scene" data-scene="tryon"><canvas aria-hidden="true"></canvas></div>
+  </section>
+
+  <section class="yellow half">
+    <div class="txt">
+      <h2>97.5%</h2>
+      <p>How often it finds the right tax FAQ first, in my test. It reads 221 FAQs, shows its source, and says no when it doesn't know.</p>
+      <a class="more" href="work/gst-rag.html">How I built it</a>
+    </div>
+    <div class="scene" data-scene="search"><canvas aria-hidden="true"></canvas></div>
+  </section>
+
+  <section class="blue half">
+    <div class="txt">
+      <h2 id="score">15/15</h2>
+      <p>Bugs I hid, bugs it caught. Tap to see who finds what.</p>
+      <div class="picks" role="group" aria-label="Who checks the code">
+        <button type="button" data-mode="rules" aria-pressed="false">Rules only</button><button type="button" data-mode="ai" aria-pressed="false">AI only</button><button type="button" data-mode="both" aria-pressed="true">Both</button>
+      </div>
+      <p class="result" id="result" aria-live="polite">Together they catch every bug, with no false alarms.</p>
+      <a class="more" href="work/code-reviewer.html">How I built it</a>
+    </div>
+    <div class="scene" data-scene="bugs"><canvas aria-hidden="true"></canvas></div>
+  </section>
+
+  <section class="white full">
+    <div class="txt">
+      <h2>One gate, many models</h2>
+      <p>Clients already use my LLM gateway. It checks who is asking, sends the request to the right model and brings the answer back. If a model breaks, it stops calling it.</p>
+      <a class="more" href="work/llm-gateway.html">How I built it</a>
+    </div>
+    <div class="scene" data-scene="gate"><canvas aria-hidden="true"></canvas></div>
+  </section>
+
+  <section class="orange half">
+    <div class="txt">
+      <h2 class="s">Breast cancer detection</h2>
+      <p>A deep learning project. VGGNet-19 checks the image, and Grad-CAM shows where it looked. I <span style="white-space:nowrap">co-wrote</span> the paper, and Springer published it.</p>
+      <a class="more" href="work/breast-cancer.html">How it works</a>
+    </div>
+    <div class="scene" data-scene="scan"><canvas aria-hidden="true"></canvas></div>
+  </section>
+
+  <section class="ink half" id="about">
+    <div class="txt">
+      <h2 class="s">Who builds him</h2>
+      <p>Me. I'm an AI Full Stack Developer at DOMS Global. I also build the APIs behind him, so a repeated request isn't saved twice.</p>
+      <ul class="tools">
+        <li>AI <span>Agents, LangChain, LangGraph, LLM APIs, RAG, knowledge graphs</span></li>
+        <li>ML and DL <span>TensorFlow, scikit-learn, computer vision, fine-tuning</span></li>
+        <li>Backend <span>Python, Node.js, Express, FastAPI, GraphQL</span></li>
+        <li>Data <span>PostgreSQL, pgvector, Redis</span></li>
+        <li>Frontend <span>React, Next.js, TypeScript</span></li>
+        <li>Automation <span>n8n, Docker, GitHub Actions</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="yellow full end" id="contact">
+    <div class="txt">
+      <h2>Got a boring job?</h2>
+      <p>Give it to us.</p>
+      <a class="btn" href="mailto:satishvarmaoleti09@gmail.com">satishvarmaoleti09@gmail.com</a>
+      <p class="links"><a class="more" href="https://www.linkedin.com/in/satish-varma-/">LinkedIn</a><a class="more" href="https://github.com/satish812">GitHub</a></p>
+    </div>
+    <div class="scene" data-scene="peak"><canvas aria-hidden="true"></canvas></div>
+  </section>
+</main>
+
+<script src="assets/portrait.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

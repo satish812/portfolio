@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic Code Reviewer, by Satish Varma</title>
+<meta name="description" content="Three small agents that read a pull request, look for bugs and write the review. Tap to see who finds what.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FF4F1F'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23121219'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;900&family=Shantell+Sans:wght@600&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="inner">
+<a class="skip" href="#story">Skip to the story</a>
+
+<header class="poster blue">
+  <div class="bar">
+    <a class="name" href="../index.html">Satish Varma</a>
+    <nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></nav>
+  </div>
+  <div class="txt">
+    <h1><span id="score">15/15</span></h1>
+    <p>Three small agents that read a pull request, look for bugs and write the review. Tap to see who finds what.</p>
+    <div class="picks" role="group" aria-label="Who checks the code"><button type="button" data-mode="rules" aria-pressed="false">Rules only</button><button type="button" data-mode="ai" aria-pressed="false">AI only</button><button type="button" data-mode="both" aria-pressed="true">Both</button></div>
+      <p class="result" id="result" aria-live="polite">Together they catch every bug, with no false alarms.</p>
+  </div>
+  <div class="scene" data-scene="bugs"><canvas aria-hidden="true"></canvas></div>
+</header>
+
+<main id="story">
+  <section class="wide white">
+    <h2>The problem</h2>
+    <p class="loud">Code reviews are slow, and tired people miss things. AI misses things too, and it can sound sure when it is wrong.</p>
+  </section>
+
+  <section class="wide white flush">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><h3>Reader</h3><p>Works out what the change is and which lines are new.</p></li>
+      <li><h3>Reviewer</h3><p>Fixed rules and an AI model both look for problems. Repeats are removed.</p></li>
+      <li><h3>Summarizer</h3><p>Writes one clear comment with a table and a verdict.</p></li>
+      <li><h3>Rules decide</h3><p>Only the fixed rules can block a merge. The AI can warn, but it never decides alone.</p></li>
+    </ol>
+  </section>
+
+  <section class="wide ink">
+    <h2>The numbers</h2>
+    <div class="bars"><p>Bugs found, out of 15 I hid</p><div class="row"><span>Rules only</span><i style="--v:73.3%"></i><b>11</b></div><div class="row"><span>AI only</span><i style="--v:93.3%"></i><b>14</b></div><div class="row"><span>Both</span><i style="--v:100%"></i><b>15</b></div></div>
+    <dl class="facts"><div><dt>false alarms in that test</dt><dd>0</dd></div><div><dt>runs with the same result</dt><dd>3</dd></div></dl>
+  </section>
+
+  <section class="wide yellow">
+    <h2>It blamed people for old code</h2>
+    <p class="loud">On a real pull request, my first version reported 29 problems, all in lines the author never touched. Now it checks only the new lines. The same pull request gives 0, and I checked that by hand.</p>
+  </section>
+
+  <section class="wide white">
+    <h2>Built with</h2>
+    <p class="loud">Python, GitHub API, Gemini, pytest, GitHub Actions</p>
+    <p class="go"><a class="btn" href="https://github.com/satish812/agentic-code-reviewer">See the code</a></p>
+  </section>
+
+  <a class="next white" href="llm-gateway.html"><span>Next project</span><strong>LLM gateway</strong></a>
+</main>
+
+<script src="../main.js"></script>
+</body>
+</html>
