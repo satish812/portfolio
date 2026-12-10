@@ -36,22 +36,28 @@
   <section class="wide white flush">
     <h2>How it works</h2>
     <ol class="steps">
-      <li><h3>Start with a trained network</h3><p>VGGNet-19 has already learned shapes and textures from many everyday images.</p></li>
+      <li><h3>Start with a trained network</h3><p>VGG has already learned shapes and textures from many everyday images.</p></li>
       <li><h3>Teach it this task</h3><p>It then learns from medical images to tell the two classes apart.</p></li>
       <li><h3>Ask where it looked</h3><p>Grad-CAM draws a heat map over the parts of the image that mattered.</p></li>
       <li><h3>Let a person judge</h3><p>If the model looked at the wrong place, the heat map shows it.</p></li>
     </ol>
   </section>
 
+  <section class="wide ink">
+    <h2>The numbers</h2>
+    <div class="bars"><p>ROC AUC, where 0.50 is guessing. The new score is on patients the model never saw.</p><div class="row"><span>First version</span><i style="--v:54%"></i><b>0.54</b></div><div class="row"><span>Now</span><i style="--v:89%"></i><b>0.89</b></div></div>
+    <dl class="facts"><div><dt>of malignant photos found</dt><dd>85%</dd></div><div><dt>patients right</dt><dd>72/81</dd></div><div><dt>malignant photos still missed, out of 1,232</dt><dd>183</dd></div></dl>
+  </section>
+
   <section class="wide yellow">
-    <h2>The answer alone can fool you</h2>
-    <p class="loud">A model can give the right answer for the wrong reason. This project taught me to check where a model looks, not only what it says. I presented it at the ICMSLE 2025 conference. It is research, not a medical tool.</p>
+    <h2>A good score that cheated</h2>
+    <p class="loud">My first code scored 0.54, which is like tossing a coin. Better training took it to 0.90. Then the heat map showed the model was reading the empty border of the photos, not the tissue. I cut the border off and trained again. It scored 0.89, and now it has to use the tissue.</p>
   </section>
 
   <section class="wide white">
     <h2>Built with</h2>
-    <p class="loud">Python, TensorFlow, VGGNet-19, Grad-CAM</p>
-    <p class="go"><a class="btn" href="https://doi.org/10.1007/978-981-96-7059-8_40">Read the paper</a></p>
+    <p class="loud">Python, Keras, TensorFlow, PyTorch, VGG, Grad-CAM. The paper uses VGGNet-19, and the code on GitHub uses the smaller VGG16. These numbers are from the code. It is a study project, not a medical tool.</p>
+    <p class="go"><a class="btn" href="https://doi.org/10.1007/978-981-96-7059-8_40">Read the paper</a><a class="btn" href="https://github.com/satish812/Breast-Cancer-Detection">See the code</a></p>
   </section>
 
   <a class="next yellow" href="tryon2buy.html"><span>Next project</span><strong>TryOn2Buy</strong></a>

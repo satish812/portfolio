@@ -190,3 +190,4 @@ section { position: relative; display: flex; flex-direction: column; justify-con
 #demo-out .more { margin-top: .5em; font-size: .9em; }
 .note { margin-top: 26px; font-size: .84em; color: #B4B6C6; }
 @media (scripting: none) { #demo { display: none; } }
+.go .btn { margin: 0 14px 12px 0; }
