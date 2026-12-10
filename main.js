@@ -410,7 +410,7 @@
     seed = 77;
     for (let i = 0; i < n; i++) {
       hx[i] = v[i * 3] / 10; hy[i] = v[i * 3 + 1] / 10; r[i] = v[i * 3 + 2] / 100;
-      const a = rnd(6.283), q = still ? 0 : 60 + rnd(260); px[i] = hx[i] + Math.cos(a) * q; py[i] = hy[i] + Math.sin(a) * q;
+      px[i] = hx[i]; py[i] = hy[i];
     }
     const sizes = new Map();
     for (let i = 0; i < n; i++) { const w = Math.round(r[i] * 8) / 4; if (!sizes.has(w)) sizes.set(w, []); sizes.get(w).push(i); }
