@@ -4,7 +4,7 @@ const LIB = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1', ASK 
 let embed, data, vec, starting;
 
 async function start() {
-  say('Getting the model ready. This happens once.');
+  say('Downloading the model to your browser. This happens only once.');
   const { pipeline, env } = await import(LIB);
   env.allowRemoteModels = false; env.allowLocalModels = true; env.localModelPath = new URL('./', import.meta.url).href;
   const [d, v, e] = await Promise.all([

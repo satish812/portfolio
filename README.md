@@ -1,6 +1,6 @@
 # Satish Varma, portfolio
 
-Live: https://satish812.github.io/portfolio/
+Live: https://portfolio-five-liard-32.vercel.app/
 
 A hand-drawn portfolio where a small ink man acts out each project. Plain HTML, CSS and JavaScript, with no libraries and no build step.
 
