@@ -7,11 +7,12 @@
   --big: clamp(58px, 8.6vw, 132px);
 }
 * { margin: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scrollbar-width: none; }
+html { -webkit-text-size-adjust: 100%; scrollbar-width: none; }
 html::-webkit-scrollbar { display: none; }
 body { font: 600 clamp(18px, 1.62vw, 24px)/1.46 "Libre Franklin", "Franklin Gothic Medium", Arial, sans-serif; color: var(--ink); background: var(--ink); overflow-x: hidden; }
 canvas { display: block; }
 a { color: inherit; }
+section:focus, header:focus, main:focus { outline: none; }
 :focus-visible { outline: 4px solid currentColor; outline-offset: 4px; }
 h1, h2 { font-weight: 900; font-size: var(--big); line-height: .9; letter-spacing: -.042em; word-spacing: .05em; text-wrap: balance; }
 h2.s { font-size: clamp(46px, 5.5vw, 84px); line-height: .96; letter-spacing: -.036em; max-width: 8em; }
@@ -128,7 +129,6 @@ section { position: relative; display: flex; flex-direction: column; justify-con
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
   .btn, .tools li { transition: none; }
 }
 

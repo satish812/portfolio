@@ -28,9 +28,11 @@
   const ink = (pts, w, col = K) => {
     const ph = rnd(6);
     x.strokeStyle = col;
-    for (let i = 1; i < pts.length; i++) {
-      x.lineWidth = w * (1 + .16 * Math.sin(i / 11 + ph));
-      x.beginPath(); x.moveTo(pts[i - 1][0], pts[i - 1][1]); x.lineTo(pts[i][0], pts[i][1]); x.stroke();
+    for (let i = 1; i < pts.length; i += 7) { // seven short pieces share one stroke, which keeps scrolling light
+      x.lineWidth = w * (1 + .16 * Math.sin((i + 3) / 11 + ph));
+      x.beginPath(); x.moveTo(pts[i - 1][0], pts[i - 1][1]);
+      for (let k = i; k < Math.min(i + 7, pts.length); k++) x.lineTo(pts[k][0], pts[k][1]);
+      x.stroke();
     }
   };
   const pen = (w, col, ...pts) => ink(curve(pts), w, col);
@@ -356,13 +358,13 @@
   const [score, result] = ['score', 'result'].map(i => document.getElementById(i));
   let vh = innerHeight, max = 1;
 
-  const prep = (cv, w, h) => { const d = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(w * d); cv.height = Math.round(h * d); return d; };
+  const prep = (cv, w, h, most = 2) => { const d = Math.min(most, devicePixelRatio || 1); cv.width = Math.round(w * d); cv.height = Math.round(h * d); return d; };
   const resize = () => {
     vh = innerHeight; max = Math.max(1, root.scrollHeight - vh);
     for (const s of scenes) {
       s.w = s.el.clientWidth; const h = s.el.clientHeight;
       s.VH = s.def.vh ? s.def.vh(s) : s.def.h; s.k = h / s.VH; s.W = s.w / s.k; s.H = h;
-      s.d = prep(s.cv, s.w, h); s.dirty = true; s.def.size?.(s);
+      s.d = prep(s.cv, s.w, h, 1.5); s.dirty = true; s.def.size?.(s);
     }
     if (pusher) { intro.d = prep(pusher, pusher.clientWidth, pusher.clientHeight); intro.dirty = true; }
     Face.size(); wake();
@@ -468,6 +470,11 @@
     };
   })();
 
+  // menu links glide; the wheel and touchpad are left alone
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const to = document.querySelector(a.getAttribute('href')); if (!to || still) return;
+    e.preventDefault(); to.scrollIntoView({ behavior: 'smooth' }); history.pushState(null, '', a.hash); to.tabIndex = -1; to.focus({ preventScroll: true });
+  }));
   addEventListener('scroll', wake, { passive: true });
   addEventListener('resize', resize);
   document.fonts?.ready.then(resize);
