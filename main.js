@@ -119,7 +119,7 @@
       line([[15, -68], [-7, -103], [-18, -101], [-27, -44], [-15, -40], [-9, -76], [13, -58]], BLUE); pen(4, YELLOW, [-26, -48], [-16, -44]);
     },
     () => { // kurta
-      sleeve(1, YELLOW); sleeve(-1, YELLOW); line([[-16, -103], [16, -103], [18, -70], [25, -28], [-25, -28], [-18, -70]], YELLOW);
+      sleeve(1, ORANGE); sleeve(-1, ORANGE); line([[-16, -103], [16, -103], [18, -70], [25, -28], [-25, -28], [-18, -70]], ORANGE);
       pen(2.6, K, [0, -102], [0, -74]); for (const y of [-94, -86, -78]) disc(4.5, y, 1.9); pen(2.6, K, [18, -44], [16, -29]); pen(2.6, K, [-18, -44], [-16, -29]);
     },
     () => { // dress
@@ -129,7 +129,7 @@
   ];
   // The story plays by itself once it is in view: pick an outfit, go into the trial room, come out wearing it.
   S.tryon = {
-    h: 400, c: [INK, WHITE, ORANGE, INK],
+    h: 400, c: [INK, WHITE, YELLOW, INK],
     init(s) {
       s.pick = 0; s.prev = -1; s.t = 0; s.on = false; s.picks = s.el.closest('section, header').querySelectorAll('.picks button');
       s.wear = i => {
@@ -158,7 +158,7 @@
       });
       // trial room
       const top = 62, room = [[rx - hw, g], [rx - hw, top], [rx + hw, top], [rx + hw, g]];
-      poly(room, YELLOW);
+      poly(room, ORANGE);
       const guy = () => {
         man(X + busy * 3, g, k, { dir: start > at0 && u < .2 ? -1 : 1, step: moving ? 1 : shut > .9 ? .35 : 0, walk: shut > .9 ? u * 110 : X * .05, hands: hold ? (worn >= 0 ? [[36, -100]] : [[-26, -62], [36, -100]]) : worn >= 0 ? [] : moving ? undefined : [[-30, -60], [30, -60]] });
         if (worn >= 0) at(X + busy * 3, g, k, () => { // arms that follow the sleeves exactly
@@ -178,7 +178,7 @@
       word('Trial room', rx, 42, sm ? 26 : 32, K, 'center');
       ground(W, g);
       if (!inside) guy();
-      if (u > .94) for (const [a, b] of [[-.9, -.45], [0, -1], [.9, -.45]]) pen(4.5, WHITE, [X + a * 27 * k, g - 127 * k + b * 25 * k], [X + a * 35 * k, g - 127 * k + b * 32 * k]);
+      if (u > .94) for (const [a, b] of [[-.9, -.45], [0, -1], [.9, -.45]]) pen(4.5, ORANGE, [X + a * 27 * k, g - 127 * k + b * 25 * k], [X + a * 35 * k, g - 127 * k + b * 32 * k]);
       // then the next outfit, round and round, only while someone is looking
       if (s.on && u === 1 && !still && !s.next) s.next = setTimeout(() => {
         s.next = 0; const b = s.el.getBoundingClientRect();
@@ -407,7 +407,6 @@
     if (!window.PORTRAIT) return { size() {}, draw: () => false }; // the still photo stays
     const cv = document.getElementById('portrait'), D = window.PORTRAIT, bytes = Uint8Array.from(atob(D.dots), c => c.charCodeAt(0)), v = new Uint16Array(bytes.buffer), n = v.length / 3;
     const hx = new Float32Array(n), hy = new Float32Array(n), r = new Float32Array(n), px = new Float32Array(n), py = new Float32Array(n), vx = new Float32Array(n), vy = new Float32Array(n);
-    seed = 77;
     for (let i = 0; i < n; i++) {
       hx[i] = v[i * 3] / 10; hy[i] = v[i * 3 + 1] / 10; r[i] = v[i * 3 + 2] / 100;
       px[i] = hx[i]; py[i] = hy[i];

@@ -28,6 +28,20 @@
 </header>
 
 <main id="story">
+  <section class="wide ink" id="demo">
+    <h2>Ask it yourself</h2>
+    <p class="loud">My fine-tuned model runs inside your browser, so nothing you type is sent anywhere. The first question downloads about 35 MB.</p>
+    <form id="demo-form">
+      <label for="demo-q">Your GST question</label>
+      <div class="ask"><input id="demo-q" type="text" maxlength="300" autocomplete="off" placeholder="What is the GST rate on hotel rooms?"><button id="demo-go" type="submit">Ask</button></div>
+    </form>
+    <div class="chips"><button class="chip" type="button">How much tax on a small car?</button><button class="chip" type="button">How can I cancel my GST registration?</button><button class="chip" type="button">Who won the cricket match?</button></div>
+    <div class="load" hidden><i id="demo-bar"></i></div>
+    <p id="demo-say" aria-live="polite"></p>
+    <ol id="demo-out"></ol>
+    <p class="note">This demo runs the search part with a small free model. In my test it put the right FAQ first 90% of the time, so it can still be wrong. The full version adds re-ranking (97.5%) and writes the answer. It is a study project, not tax advice.</p>
+  </section>
+
   <section class="wide white">
     <h2>The problem</h2>
     <p class="loud">The official answers sit inside long PDFs. A normal chatbot may make something up, and with tax, a wrong answer costs money.</p>
@@ -64,5 +78,5 @@
 </main>
 
 <script src="../main.js"></script>
-</body>
+<script type="module" src="../demo/demo.js"></script></body>
 </html>
