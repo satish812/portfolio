@@ -490,6 +490,12 @@
     const to = document.querySelector(a.getAttribute('href')); if (!to || still) return;
     e.preventDefault(); to.scrollIntoView({ behavior: 'smooth' }); history.pushState(null, '', a.hash); to.tabIndex = -1; to.focus({ preventScroll: true });
   }));
+  // on a computer, email links open Gmail in a new tab; phones keep the normal link, which opens their mail app
+  const phone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  if (!phone) document.querySelectorAll('a[href^="mailto:"]').forEach(a => {
+    const m = new URL(a.href), q = new URLSearchParams({ view: 'cm', fs: '1', to: m.pathname, su: m.searchParams.get('subject') || '', body: m.searchParams.get('body') || '' });
+    a.href = 'https://mail.google.com/mail/?' + q; a.target = '_blank'; a.rel = 'noopener';
+  });
   document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
     const was = b.textContent;
     try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; } catch { b.textContent = b.dataset.copy; return; }
