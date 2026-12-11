@@ -350,6 +350,46 @@
     },
   };
 
+  // The last scene: the work is done and he sleeps on the name. Come close and he wakes up and waves.
+  S.night = {
+    loop: [7, 60], h: 400, vh: s => s.el.clientHeight, c: [WHITE, YELLOW, INK, '#B4B6C6'],
+    init(s) {
+      s.w0 = 0; s.up = false; s.clock = 0; if (still) return;
+      const awake = ms => { s.up = true; clearTimeout(s.nap); s.nap = setTimeout(() => { s.up = false; wake(); }, ms); wake(); };
+      s.el.addEventListener('pointermove', e => { const b = s.el.getBoundingClientRect(); if (e.pointerType === 'mouse' && Math.hypot(e.clientX - b.left - s.hx + 60 * s.u, e.clientY - b.top - s.hy + 60 * s.u) < 190 * s.u) awake(1600); });
+      s.el.addEventListener('pointerdown', () => awake(3600));
+    },
+    size(s) { // find the top of the letters, so he always lies exactly on them
+      const p = s.el.parentElement.querySelector('.giant'), b = s.el.getBoundingClientRect(), f = parseFloat(getComputedStyle(p).fontSize), first = p.querySelector('span').getBoundingClientRect(), c = s.cv.getContext('2d');
+      c.font = `900 ${f}px "Libre Franklin",sans-serif`; s.two = p.children[2].getBoundingClientRect().left < first.right;
+      s.u = f / 212; s.hx = first.left - b.left + f * (s.two ? 2.42 : 3.1); s.hy = p.querySelector('i').getBoundingClientRect().bottom - b.top - c.measureText('h').actualBoundingBoxAscent + 1;
+    },
+    draw(s, p, dt) {
+      const W = s.W, l = s.l, T = Math.PI * 2, to = s.up ? 1 : 0, small = s.two, rise = ease(part(p, 0, .9));
+      s.w0 = still ? 0 : mix(s.w0, to, 1 - Math.exp(-dt * 6)); if (Math.abs(s.w0 - to) < .004) s.w0 = to; s.clock += dt;
+      const w = s.w0, mr = small ? 30 : 50, mx = W - (small ? 52 : 92), my = mix(s.VH * .7, small ? 52 : 84, rise);
+      for (let i = 0; i < (small ? 12 : 22); i++) { const a = (i * .618 + .07) % 1, b = (i * .37 + .11) % 1; disc(a * W, 18 + b * s.hy * .8, (1.1 + (i % 4) * .4) * (1 + .5 * Math.sin(l * T * (1 + i % 3) + i)), G); }
+      disc(mx, my, mr + 5, INK); disc(mx, my, mr, YELLOW); disc(mx + mr * .4, my - mr * .28, mr * .88, INK);
+      const size = small ? 23 : Math.max(24, 36 * s.u), tx = small ? 22 : s.hx + 62 * s.u, ty = small ? 46 : s.hy - 104 * s.u;
+      x.globalAlpha = rise * clamp(1 - w * 2); word('Boring work: done.', tx, ty, size); x.globalAlpha = clamp(w * 2 - 1); word('Hi! Need something?', tx, ty, size); x.globalAlpha = 1;
+      at(s.hx, s.hy, s.u, () => {
+        const breath = Math.sin(l * T * 2) * 5 * (1 - w), ang = mix(Math.PI, Math.PI * .54, ease(w)), on = d => [Math.cos(ang) * d, -Math.sin(ang) * d], to2 = (a, b) => [mix(a[0], b[0], w), mix(a[1], b[1], w)];
+        // pillow: it stays where his head was
+        x.save(); x.translate(-182, -9); x.rotate(-.06); poly(curve([[-45, 0], [-54, -15], [-26, -19], [0, -21], [26, -19], [54, -15], [47, 0], [54, 15], [26, 19], [0, 20], [-26, 19], [-54, 15], [-45, 0]]), YELLOW); x.restore();
+        const mixed = w < .5 ? INK : 'transparent', neck = on(138), sh = on(122), head = to2([-174, -30], on(176)), wave = Math.sin(s.clock * 11) * 17;
+        if (w < .999) { x.globalAlpha = 1 - w; pen(11, K, [-122, -10], [-140, -44], [-163, -80 - breath * .5], [-192, -54], [-200, -34]); x.globalAlpha = 1; } // arm behind his head
+        pen(13, K, [0, -6], [34, -50], [72, -3]); pen(13, K, [0, -6], [52, -7], [112, -5]);
+        pen(14, K, [0, -6], to2([-66, -11 - breath], on(70)), to2([-138, -10], neck));
+        if (w > .001) { // awake: one hand on the knee, the other one waves
+          x.globalAlpha = w; pen(11, K, sh, [sh[0] + 34, sh[1] + 34], [34, -54]); pen(11, K, sh, [sh[0] - 44, sh[1] + 6], [sh[0] - 62 + wave, sh[1] - 58]); x.globalAlpha = 1;
+        }
+        disc(head[0], head[1], 31, mixed); disc(head[0], head[1], 26);
+        if (w < .5) for (let i = 0; i < 3; i++) { const t = (l * 2 + i / 3) % 1; x.globalAlpha = Math.sin(t * Math.PI) * (1 - w * 2); word('z', -138 + t * 86 + Math.sin(t * 7) * 7, -74 - t * 104, 26 + t * 30, YELLOW); x.globalAlpha = 1; }
+      });
+      return to === 1 || w !== to;
+    },
+  };
+
   /* ---------- run only when something changes ---------- */
   const scenes = [...document.querySelectorAll('.scene')].map(el => {
     const s = { el, def: S[el.dataset.scene], cv: el.querySelector('canvas'), p: -1, dirty: true, l: 0, tm: 0, run: false };
