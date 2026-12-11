@@ -334,11 +334,11 @@
 
   S.peak = {
     loop: [4.5, 900], h: 860, c: [INK, WHITE, YELLOW, INK],
-    vh: s => s.w < 820 ? 660 : 860,
+    vh: s => s.w < 820 ? 690 : s.w < 1280 ? 860 : 1080,
     draw(s, p) {
-      const W = s.W, sm = s.w < 820, px = sm ? W * .56 : Math.max(W - 510, W * .6), py = sm ? 345 : 366, up = ease(part(p, .05, .85));
+      const W = s.W, big = s.w >= 1280, sm = s.w < 820, px = sm ? W * .62 : Math.max(W - 400, W * .66), py = sm ? 375 : big ? 520 : 376, up = ease(part(p, .05, .85));
       disc(px, mix(s.VH + 120, py - 36, up), sm ? 236 : 300, ORANGE);
-      const h = [[-px - 30, 434], [-Math.max(670, px * .7), 428], ...(px > 1150 ? [[-Math.max(670, px * .7) * .55 - 207, 404]] : []), [-460, 334], [-330, 274], [-230, 194], [-120, 74], [-30, 6], [55, -4], [130, 6], [190, 84], [270, 194], [360, 244], [550, 314], [900, 360]];
+      const h = [[-px - 30, 434], [-Math.max(670, px * .7), 428], ...(px > 1150 ? [.75, .5, .25].map(q => [-460 - (Math.max(670, px * .7) - 460) * q, 428 - 94 * (1 - q) ** 2.2]).filter((_, n) => px > 1900 || n === 1) : []), [-460, 334], [-330, 274], [-230, 194], [-120, 74], [-30, 6], [55, -4], [130, 6], [190, 84], [270, 194], [360, 244], [550, 314], [900, 360]];
       const line = curve(h.map(([a, b]) => [px + a, py + b]), 14);
       poly([...line, [W + 60, s.VH + 40], [-60, s.VH + 40]], YELLOW); ink(line, 9);
       pen(6, K, [px - 62, py + 56], [px - 30, py + 80], [px, py + 56], [px + 30, py + 84], [px + 70, py + 60], [px + 110, py + 82], [px + 142, py + 60]);
@@ -346,7 +346,7 @@
       pen(8.5, K, [px + 72, py], [px + 72, top]);
       const fy = mix(py - 70, top, f), l = s.l || 0, air = Math.sin(l * Math.PI), flap = k => Math.sin(l * Math.PI * 10 - k) * 9 * air, wv = Math.sin(f * 9) * 5;
       if (f > 0) poly([[px + 75, fy], [px + 130, fy + 8 + wv + flap(1)], [px + 178, fy + 28 + flap(2.2)], [px + 128, fy + 46 + wv + flap(1)], [px + 75, fy + 54]], A);
-      man(X, Y + 2, k, { step: t > 0 && t < 1 ? 1 : 0, walk: X * .055, neck: [t < 1 ? 8 : 0, -104], hands: t < 1 ? undefined : [[-36 + Math.sin(l * Math.PI * 8) * 9 * air, -138 + Math.abs(Math.sin(l * Math.PI * 8)) * 3 * air], [40, -112]] });
+      man(X, Y + 2, k, { step: t > 0 && t < 1 ? 1 : 0, walk: X * .055, neck: [t < 1 ? 8 : 0, -104], hands: t < 1 ? undefined : [[-50 + Math.sin(l * Math.PI * 8) * 11 * air, -146 + Math.abs(Math.sin(l * Math.PI * 8)) * 3 * air], [40, -112]] });
     },
   };
 
@@ -367,11 +367,11 @@
     draw(s, p, dt) {
       const W = s.W, l = s.l, T = Math.PI * 2, to = s.up ? 1 : 0, small = s.two, rise = ease(part(p, 0, .9));
       s.w0 = still ? 0 : mix(s.w0, to, 1 - Math.exp(-dt * 6)); if (Math.abs(s.w0 - to) < .004) s.w0 = to; s.clock += dt;
-      const w = s.w0, mr = small ? 30 : 50, mx = W - (small ? 52 : 92), my = mix(s.VH * .7, small ? 52 : 84, rise);
+      const w = s.w0, mr = small ? 30 : 50, mx = W - (small ? 46 : 110), my = mix(s.VH * .7, small ? 46 : 104, rise);
       for (let i = 0; i < (small ? 12 : 22); i++) { const a = (i * .618 + .07) % 1, b = (i * .37 + .11) % 1; disc(a * W, 18 + b * s.hy * .8, (1.1 + (i % 4) * .4) * (1 + .5 * Math.sin(l * T * (1 + i % 3) + i)), G); }
       disc(mx, my, mr + 5, INK); disc(mx, my, mr, YELLOW); disc(mx + mr * .4, my - mr * .28, mr * .88, INK);
-      const size = small ? 23 : Math.max(24, 36 * s.u), tx = small ? 22 : s.hx + 62 * s.u, ty = small ? 46 : s.hy - 104 * s.u;
-      x.globalAlpha = rise * clamp(1 - w * 2); word('Boring work: done.', tx, ty, size); x.globalAlpha = clamp(w * 2 - 1); word('Hi! Need something?', tx, ty, size); x.globalAlpha = 1;
+      const size = small ? 23 : Math.max(24, 36 * s.u), tx = small ? 22 : s.hx + 62 * s.u, ty = small ? s.hy - 150 * s.u : s.hy - 104 * s.u;
+      x.globalAlpha = rise * clamp(1 - w * 2); word('Boring work: done.', tx, ty, size); x.globalAlpha = clamp(w * 2 - 1); word(small ? 'Hi there!' : 'Hi! Need something?', tx, ty, size); x.globalAlpha = 1;
       at(s.hx, s.hy, s.u, () => {
         const breath = Math.sin(l * T * 2) * 5 * (1 - w), ang = mix(Math.PI, Math.PI * .54, ease(w)), on = d => [Math.cos(ang) * d, -Math.sin(ang) * d], to2 = (a, b) => [mix(a[0], b[0], w), mix(a[1], b[1], w)];
         // pillow: it stays where his head was
