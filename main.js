@@ -69,7 +69,7 @@
   const S = {};
 
   S.leads = {
-    h: 380, c: [WHITE, YELLOW, INK, '#777'],
+    loop: [3.4, 1500], h: 380, c: [WHITE, YELLOW, INK, '#777'],
     init(s) {
       s.msgs = []; s.count = 0;
       s.btn = [...s.el.querySelectorAll('.ch')];
@@ -79,7 +79,9 @@
     y: i => 70 + i * 82,
     draw(s, p, dt) {
       const W = s.W, g = 356, small = W < 900, k = small ? 1.3 : 1.75, m = ease(part(p, 0, .72)), end = W * .47;
-      const kx = mix(W * .24, end, m), ky = small ? 246 : 204, hx = W - (small ? 78 : 120), hw = small ? 58 : 70;
+      const l = s.l || 0;
+      if (s.fresh) { s.fresh = false; if (s.count >= 12) s.count = 0; [2, 0, 3, 1].forEach((i, n) => s.msgs.push({ i, d: -42 * n })); }
+      const kx = mix(W * .24, end, m) - Math.abs(Math.sin(l * Math.PI * 4)) * 9, ky = small ? 246 : 204, hx = W - (small ? 78 : 120), hw = small ? 58 : 70;
       ground(W, g);
       const paths = [0, 1, 2, 3].map(i => {
         const Y = this.y(i), w = [14, 10, 16, 12][i], late = small ? [mix(Y, ky, .1) + 5, .8] : [mix(Y, ky, .42) - w * .5, .92];
@@ -100,7 +102,7 @@
       word('Sales', hx, t + 56, z, K, 'center'); word(s.count ? `${s.count} new` : 'team', hx, t + 98, z, s.count ? A : K, 'center');
       const len = paths[0].length;
       s.msgs = s.msgs.filter(q => {
-        q.d += dt * 95;
+        q.d += dt * 95; if (q.d < 0) return true;
         const a = paths[q.i], on = q.d < len, pt = on ? a[q.d | 0] : gold[Math.min(gold.length - 1, (q.d - len) | 0)];
         disc(pt[0], pt[1], 13, A);
         if (q.d - len < gold.length) return true;
@@ -191,7 +193,7 @@
   };
 
   S.search = {
-    h: 470, c: [INK, ORANGE, YELLOW, '#B48D06'],
+    loop: [4.6, 2600], h: 470, c: [INK, ORANGE, YELLOW, '#B48D06'],
     init(s) {
       seed = 5; s.stack = [...Array(16)].map((_, i) => [rnd(1), rnd(.09, -.09), i]);
       s.over = null; s.lx = null;
@@ -199,7 +201,7 @@
       s.el.addEventListener('pointerleave', () => { s.over = null; s.dirty = true; wake(); });
     },
     draw(s, p, dt) {
-      const W = s.W, g = 444, r = 106, far = W - 250, hit = W * .33, goal = s.over == null ? mix(far, hit, ease(part(p, .15, .95))) : clamp(s.over, r + 10, far);
+      const W = s.W, g = 444, r = 106, far = W - 250, hit = W * .33, goal = s.over == null ? mix(far, hit, s.l ? 1 - ease(Math.sin(s.l * Math.PI)) : ease(part(p, .15, .95))) : clamp(s.over, r + 10, far);
       const old = s.lx ?? goal; s.lx = still ? goal : mix(old, goal, 1 - Math.exp(-dt * 9));
       const L = s.lx, ly = 154, hot = Math.abs(L - hit) < 34;
       ground(W, g);
@@ -229,7 +231,7 @@
     both: ['15/15', 'Together they catch every bug, with no false alarms.'],
   };
   S.bugs = {
-    h: 470, c: [WHITE, YELLOW, BLUE, '#fff'],
+    loop: [3.4, 2600], h: 470, c: [WHITE, YELLOW, BLUE, '#fff'],
     init(s) {
       seed = 8; s.mode = 'both'; s.flip = 1; s.bug = [...Array(15)].map(() => ({ a: rnd(.8, -.8), x: 0 })); s.picks = s.el.closest('section, header').querySelectorAll('.picks button');
       s.picks.forEach(b => b.addEventListener('click', () => {
@@ -240,7 +242,7 @@
     },
     draw(s, p, dt) {
       const W = s.W, g = 444, x0 = W > 1000 ? W * .42 : Math.min(330, W * .42), gap = Math.min(150, (W - x0 - 62) / 4), f = s.flip = still ? 1 : Math.min(1, s.flip + dt * .9);
-      const order = Math.min(f, part(p, .25, 1)), swing = Math.sin(order * 22) * .16 * (order < 1 && order > 0 ? 1 : 0);
+      const l = s.l || 0, order = Math.min(f, part(p, .25, 1), !l ? 1 : l < .16 ? 1 - l / .16 : (l - .16) / .84), swing = Math.sin(order * 22) * .16 * (order < 1 && order > 0 ? 1 : 0);
       ground(W, g);
       s.bug.forEach((q, i) => {
         const X = x0 + (i % 5) * gap, Y = 118 + (i / 5 | 0) * 108, caught = !MISS[s.mode].includes(i), done = caught ? part(order * 16, i * .95, i * .95 + 1.6) : 0;
@@ -263,21 +265,21 @@
   };
 
   S.gate = {
-    h: 400, c: [INK, ORANGE, WHITE, '#B4B6C2'],
+    loop: [8.5, 700], h: 400, c: [INK, ORANGE, WHITE, '#B4B6C2'],
     draw(s, p) {
       const W = s.W, g = 372, sm = W < 900, n = sm ? 3 : 5, gap = sm ? 46 : 74, first = sm ? 124 : 384, gx = sm ? 206 : 540, post = sm ? 262 : 640, split = sm ? 350 : 872, bw = sm ? 136 : 222, bx = W - bw - (sm ? 14 : 108);
-      const rounds = 2, c = clamp(p * 1.12 - .06) * rounds, n0 = Math.min(rounds - 1, c | 0), q = c - n0, open = ease(part(q, .02, .18)) * (1 - ease(part(q, .62, .8)));
+      const rounds = 2, c = (s.l || clamp(p * 1.12 - .06)) * rounds, n0 = Math.min(rounds - 1, c | 0), q = c - n0, open = ease(part(q, .02, .18)) * (1 - ease(part(q, .62, .8)));
       ground(W, g);
       const box = [[6, 'Model A'], [152, 'Model B'], [286, 'Model C']], go = n0 % 2;
       box.forEach(([y, t], i) => {
-        const off = i === 2, lit = !off && i === go && q > .7, col = off ? G : K;
+        const off = i === 2, lit = !off && i === go && q > .7 && q < .98, col = off ? G : K;
         pen(5.5, col, [split, 238], [mix(split, bx, .45), mix(238, y + 44, .3)], [bx - 10, y + 44]);
         const b = [[bx, y], [bx + bw, y + 2], [bx + bw + 2, y + 86], [bx, y + 88]];
         poly(b, lit ? A : P); ink([...b, b[0]], 5.5, col); word(t, bx + bw / 2, y + 56, sm ? 27 : 35, off ? '#8A8C9A' : K, 'center');
       });
       const cx = mix(split, bx, .5), cy = mix(238, 330, .42); pen(7, A, [cx - 20, cy - 20], [cx + 20, cy + 20]); pen(7, A, [cx + 20, cy - 20], [cx - 20, cy + 20]);
       const shift = ease(part(q, .6, .95));
-      for (let i = 1; i <= n; i++) man(first - i * gap + shift * gap, g, sm ? .78 : .88, { step: shift > 0 && shift < 1 ? .8 : 0, walk: shift * 9 });
+      for (let i = 1; i <= n + 1; i++) man(first - i * gap + shift * gap, g, sm ? .78 : .88, { step: shift > 0 && shift < 1 ? .8 : 0, walk: shift * 9 });
       const go1 = part(q, .14, .62), ax = mix(first, split - 14, go1), fly = part(q, .62, .74), back = part(q, .76, 1), road = curve([[split, 300], [split + 4, 238], [mix(split, bx, .45), mix(238, box[go][0] + 44, .3)], [bx - 10, box[go][0] + 44]], 20);
       if (fly === 0) man(ax, g, sm ? .78 : .88, { step: go1 > 0 && go1 < 1 ? 1 : 0, walk: ax * .085 });
       else if (fly < 1) disc(...road[Math.round(fly * (road.length - 1))], 14, A);
@@ -290,14 +292,14 @@
       if (back > 0) { // the answer goes home, over the gate
         const home = curve([[bx - 10, box[go][0] + 44], [split, 190], [post, 84], [gx, 66], [mix(gx, first, .6), 120], [first, sm ? 214 : 196]], 20), e = Math.round(ease(back) * (home.length - 1));
         for (let i = Math.max(0, e - 34); i < e; i += 8) disc(...home[i], 3.5, BLUE);
-        disc(...home[e], 14, BLUE);
+        disc(...home[e], 14 * (1 - part(q, .97, 1)), BLUE);
       }
     },
   };
 
   // An image goes in, the network reads it layer by layer, and the heat map shows where it looked.
   S.scan = {
-    h: 430, c: [INK, YELLOW, ORANGE, INK],
+    loop: [6.4, 3000], h: 430, c: [INK, YELLOW, ORANGE, INK],
     init(s) { seed = 12; s.cells = [...Array(25)].map((_, i) => [(i % 5 + .5 + rnd(.28, -.28)) / 5, ((i / 5 | 0) + .5 + rnd(.28, -.28)) / 5, .05 + rnd(.028)]); },
     slide(s, X, Y, a, heat) {
       const b = [[X, Y], [X + a, Y], [X + a, Y + a], [X, Y + a]], hot = [X + a * .62, Y + a * .4];
@@ -311,7 +313,7 @@
       return hot;
     },
     draw(s, p) {
-      const W = s.W, g = 402, c = Math.min(1.2, W / 652), go = ease(part(p, 0, .3)), read = part(p, .12, .34), think = part(p, .32, .62), heat = ease(part(p, .6, .86)), point = ease(part(p, .72, .92));
+      const W = s.W, g = 402, c = Math.min(1.2, W / 652), go = ease(part(p, 0, .3)), l = s.l || 0, off = 1 - part(l, 0, .1), read = l ? part(l, .14, .36) : part(p, .12, .34), think = l ? (l < .12 ? off : part(l, .34, .62)) : part(p, .32, .62), heat = ease(l ? Math.max(off, part(l, .6, .84)) : part(p, .6, .86)), point = ease(l ? Math.max(off, part(l, .74, .92)) : part(p, .72, .92));
       ground(W, g);
       at((W - 652 * c) * .6, g, c, () => {
         for (const [a, b, y] of [[48, 152, -80], [352, 506, -92]]) { pen(6, K, [a, y], [a - 8, 0]); pen(6, K, [b, y], [b + 8, 0]); }
@@ -331,7 +333,7 @@
   };
 
   S.peak = {
-    h: 860, c: [INK, WHITE, YELLOW, INK],
+    loop: [4.5, 900], h: 860, c: [INK, WHITE, YELLOW, INK],
     vh: s => s.w < 820 ? 660 : 860,
     draw(s, p) {
       const W = s.W, sm = s.w < 820, px = sm ? W * .56 : Math.max(W - 510, W * .6), py = sm ? 345 : 366, up = ease(part(p, .05, .85));
@@ -342,15 +344,15 @@
       pen(6, K, [px - 62, py + 56], [px - 30, py + 80], [px, py + 56], [px + 30, py + 84], [px + 70, py + 60], [px + 110, py + 82], [px + 142, py + 60]);
       const t = ease(part(p, .12, .78)), X = mix(px - (sm ? 330 : 500), px, t), Y = line.reduce((m, q) => Math.abs(q[0] - X) < Math.abs(m[0] - X) ? q : m)[1], f = ease(part(p, .76, 1)), k = 1.7, top = py - 316;
       pen(8.5, K, [px + 72, py], [px + 72, top]);
-      const fy = mix(py - 70, top, f), wv = Math.sin(f * 9) * 5;
-      if (f > 0) poly([[px + 75, fy], [px + 130, fy + 8 + wv], [px + 178, fy + 28], [px + 128, fy + 46 + wv], [px + 75, fy + 54]], A);
-      man(X, Y + 2, k, { step: t > 0 && t < 1 ? 1 : 0, walk: X * .055, neck: [t < 1 ? 8 : 0, -104], hands: t < 1 ? undefined : [[-36, -138], [40, -112]] });
+      const fy = mix(py - 70, top, f), l = s.l || 0, air = Math.sin(l * Math.PI), flap = k => Math.sin(l * Math.PI * 10 - k) * 9 * air, wv = Math.sin(f * 9) * 5;
+      if (f > 0) poly([[px + 75, fy], [px + 130, fy + 8 + wv + flap(1)], [px + 178, fy + 28 + flap(2.2)], [px + 128, fy + 46 + wv + flap(1)], [px + 75, fy + 54]], A);
+      man(X, Y + 2, k, { step: t > 0 && t < 1 ? 1 : 0, walk: X * .055, neck: [t < 1 ? 8 : 0, -104], hands: t < 1 ? undefined : [[-36 + Math.sin(l * Math.PI * 8) * 9 * air, -138 + Math.abs(Math.sin(l * Math.PI * 8)) * 3 * air], [40, -112]] });
     },
   };
 
   /* ---------- run only when something changes ---------- */
   const scenes = [...document.querySelectorAll('.scene')].map(el => {
-    const s = { el, def: S[el.dataset.scene], cv: el.querySelector('canvas'), p: -1, dirty: true };
+    const s = { el, def: S[el.dataset.scene], cv: el.querySelector('canvas'), p: -1, dirty: true, l: 0, tm: 0, run: false };
     s.def.init?.(s); return s;
   });
   const push = document.querySelector('.push'), pusher = document.getElementById('pusher'), sun = document.querySelector('.sun'), orb = document.querySelector('.orb');
@@ -371,12 +373,12 @@
   };
 
   const drawPusher = () => {
-    const t = ease(intro.t), w = pusher.clientWidth, k = pusher.clientHeight / 161;
-    push.style.transform = `translateX(${(1 - t) * Math.min(innerWidth * .3, 420)}px)`;
+    const l = intro.l || 0, slip = !l ? 0 : l < .3 ? ease(l / .3) : 1 - ease(part(l, .38, .92)), t = ease(intro.t), w = pusher.clientWidth, k = pusher.clientHeight / 161;
+    push.style.transform = `translateX(${(1 - t) * Math.min(innerWidth * .3, 420) + slip * Math.min(innerWidth * .06, 72)}px)`;
     x = pusher.getContext('2d'); x.setTransform(intro.d * k, 0, 0, intro.d * k, 0, 0); x.clearRect(0, 0, w / k, 170); x.lineCap = x.lineJoin = 'round';
     [K, A, P, G] = [INK, INK, ORANGE, INK]; seed = 31;
-    const rest = ease(part(intro.t, .93, 1));
-    man(mix(90, 62, rest), 152, .92, { dir: -1, hip: [mix(0, 0, rest), mix(-50, -58, rest)], neck: [mix(-34, 0, rest), mix(-94, -104, rest)], feet: [[mix(44, -15, rest), 0], [mix(4, 17, rest), 0]], step: intro.t < .93 ? .9 : 0, walk: -intro.t * 26, hands: rest > 0 ? [[mix(-74, -26, rest), mix(-76, -60, rest)], [mix(-74, 34, rest), mix(-100, -138, rest)]] : [[-74, -76], [-74, -100]] });
+    const rest = l ? ease(Math.max(1 - part(l, 0, .08), part(l, .92, 1))) : ease(part(intro.t, .93, 1)), walking = l ? l > .36 && l < .92 : intro.t < .93;
+    man(mix(90, 62, rest), 152, .92, { dir: -1, hip: [mix(0, 0, rest), mix(-50, -58, rest)], neck: [mix(-34, 0, rest), mix(-94, -104, rest)], feet: [[mix(44, -15, rest), 0], [mix(4, 17, rest), 0]], step: walking ? .9 : 0, walk: l ? -l * 22 : -intro.t * 26, hands: rest > 0 ? [[mix(-74, -26, rest), mix(-76, -60, rest)], [mix(-74, 34, rest), mix(-100, -138, rest)]] : [[-74, -76], [-74, -100]] });
   };
 
   let raf = 0, last = 0;
@@ -385,6 +387,10 @@
     const y = scrollY, hero = sun ? clamp((vh - sun.parentElement.getBoundingClientRect().bottom) / vh, 0, 1.2) : 0;
     if (sun && !still) sun.style.transform = `translate(${hero * -34}%, ${hero * 46}%)`;
     if (intro.t < 1) { intro.t = Math.min(1, intro.t + dt / 2); intro.dirty = true; more = true; }
+    if (pusher && !still && intro.t === 1) {
+      if (intro.run) { intro.l += dt / 2.6; intro.dirty = more = true; if (intro.l >= 1) { intro.l = 0; intro.run = false; } }
+      else if (!intro.tm && y < vh * .5) intro.tm = setTimeout(() => { intro.tm = 0; if (scrollY < vh * .5) { intro.l = .001; intro.run = true; wake(); } }, 3600);
+    }
     if (intro.dirty) { drawPusher(); intro.dirty = false; }
     for (const s of scenes) {
       const r = s.el.getBoundingClientRect();
@@ -392,10 +398,19 @@
       const a = vh * .96, b = Math.max(mix((vh - r.height) / 2, vh - r.height, .6), r.top + y - max); let goal = still ? 1 : clamp((a - r.top) / Math.max(60, a - b));
       if (inner && !still) { s.play = Math.min(1, (s.play || 0) + dt / 3.4); goal = s.play; if (s.play < 1) more = true; } // a project page plays its drawing once on arrival
       const was = s.p; s.p = was < 0 || still ? goal : mix(was, goal, 1 - Math.exp(-dt * 10)); if (Math.abs(s.p - goal) < .0008) s.p = goal;
-      if (s.p === was && !s.dirty && !s.busy) continue;
+      // once most of a scene is on screen it plays to the end by itself, wherever the visitor stops
+      const seen = (Math.min(r.bottom, vh) - Math.max(r.top, 0)) / Math.min(r.height, vh);
+      if (seen > .78 && !still && goal < 1) { s.p = Math.min(1, Math.max(s.p, (was < 0 ? 0 : was) + dt * .5)); goal = 1; }
+      const loop = s.def.loop; // [seconds it plays, milliseconds it rests]: every scene starts again by itself while it is on screen
+      if (loop && !still) {
+        if (s.p < .999) { clearTimeout(s.tm); s.tm = s.l = 0; s.run = false; }
+        else if (s.run) { s.l += dt / loop[0]; if (s.l >= 1) { s.l = 0; s.run = false; s.dirty = true; } }
+        if (s.p >= .999 && !s.run && !s.tm) s.tm = setTimeout(() => { s.tm = 0; if (s.p >= .999) { s.run = true; s.fresh = true; wake(); } }, loop[1]);
+      }
+      if (s.p === was && !s.dirty && !s.busy && !s.run) continue;
       x = s.cv.getContext('2d'); x.setTransform(s.d * s.k, 0, 0, s.d * s.k, 0, 0); x.clearRect(0, 0, s.W, s.VH); x.lineCap = x.lineJoin = 'round';
       [K, A, P, G] = s.def.c; seed = 31; s.dirty = false;
-      s.busy = s.def.draw(s, s.p, dt); if (s.busy || s.p !== goal) more = true;
+      s.busy = s.def.draw(s, s.p, dt); if (s.busy || s.run || s.p !== goal) more = true;
     }
     if (orb && !still) { const r = orb.parentElement.getBoundingClientRect(), q = clamp((vh - r.top) / (vh + r.height)); orb.style.transform = `translate(${(1 - q) * -38}vw, ${mix(-20, 130, q)}%)`; }
     tools.forEach(li => li.classList.toggle('on', still || li.getBoundingClientRect().top < vh * .72));
@@ -474,6 +489,11 @@
   document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
     const to = document.querySelector(a.getAttribute('href')); if (!to || still) return;
     e.preventDefault(); to.scrollIntoView({ behavior: 'smooth' }); history.pushState(null, '', a.hash); to.tabIndex = -1; to.focus({ preventScroll: true });
+  }));
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    const was = b.textContent;
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; } catch { b.textContent = b.dataset.copy; return; }
+    setTimeout(() => { b.textContent = was; }, 2000);
   }));
   addEventListener('scroll', wake, { passive: true });
   addEventListener('resize', resize);
